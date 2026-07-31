@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desa Tarjun — Kecamatan Kelumpang Hilir, Kotabaru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2A24;
+    --paper:#F3EEE1;
+    --teal:#1B4B43;
+    --teal-deep:#123832;
+    --clay:#C1602E;
+    --gold:#C99A3E;
+    --line: rgba(31,42,36,0.14);
+    --card: #FBF8F0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; }
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+
+  /* signature zigzag motif — inspired by sasirangan "gigi haruan" pattern */
+  .motif-strip{
+    height:14px;
+    width:100%;
+    background:
+      linear-gradient(135deg, var(--clay) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(225deg, var(--clay) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(315deg, var(--gold) 25%, transparent 25%) 0 0/16px 16px;
+    background-color:var(--teal);
+    opacity:0.9;
+  }
+  .motif-strip.small{ height:8px; }
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,238,225,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:38px; height:38px; flex:none;
+    background:var(--teal);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    position:relative;
+  }
+  .brand-mark::after{
+    content:""; position:absolute; inset:8px;
+    background:var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .brand-text{ line-height:1.15; }
+  .brand-text .name{ font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem; }
+  .brand-text .sub{ font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; opacity:0.65; }
+  nav ul{ list-style:none; display:flex; gap:26px; }
+  nav a{ text-decoration:none; font-size:0.92rem; font-weight:600; opacity:0.78; transition:opacity .15s;}
+  nav a:hover{ opacity:1; color:var(--clay); }
+  .nav-toggle{ display:none; background:none; border:none; font-size:1.6rem; cursor:pointer; color:var(--ink); }
+
+  /* hero */
+  .hero{
+    background: radial-gradient(circle at 85% -10%, rgba(201,154,62,0.25), transparent 55%),
+                linear-gradient(180deg, var(--teal) 0%, var(--teal-deep) 100%);
+    color:var(--paper);
+    padding:88px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(193,96,46,0.35), transparent 70%);
+  }
+  .hero{ background-size:cover; background-position:center; }
+  .hero-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(18,56,50,0.78) 0%, rgba(18,56,50,0.92) 100%);
+    display:none;
+  }
+  .hero.has-bg .hero-overlay{ display:block; }
+  .hero .wrap{ position:relative; z-index:2; }
+
+  /* admin trigger + login + panel */
+  .admin-fab{
+    position:fixed; bottom:22px; right:22px; z-index:200;
+    width:48px; height:48px; border-radius:50%;
+    background:var(--teal); color:var(--paper); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+    box-shadow:0 8px 20px rgba(18,56,50,0.35);
+  }
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(18,56,50,0.55); z-index:300;
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-backdrop.open{ display:flex; }
+  .modal-box{
+    background:var(--paper); border-radius:6px; padding:28px; max-width:400px; width:100%;
+    border:1px solid var(--line);
+  }
+  .modal-box h3{ font-size:1.2rem; margin-bottom:6px; }
+  .modal-box p{ font-size:0.85rem; opacity:0.7; margin-bottom:18px; }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; color:var(--clay); margin-bottom:6px; }
+  .field input[type="text"], .field input[type="password"], .field input[type="tel"], .field input[type="email"], .field textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:4px;
+    background:#fff; font-family:'Plus Jakarta Sans'; font-size:0.92rem;
+  }
+  .field textarea{ min-height:80px; resize:vertical; }
+  .field input[type="file"]{ font-size:0.85rem; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:4px;
+    border:none; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:0.88rem;
+  }
+  .btn-primary{ background:var(--teal); color:var(--paper); }
+  .btn-primary:hover{ background:var(--teal-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .btn-danger{ background:var(--clay); color:var(--paper); }
+  .btn-row{ display:flex; gap:10px; margin-top:4px; }
+  .msg{ font-size:0.8rem; margin-top:8px; }
+  .msg.ok{ color:#2f6b3a; }
+  .msg.err{ color:var(--clay); }
+
+  .admin-panel{
+    position:fixed; top:0; right:0; height:100%; width:420px; max-width:100%;
+    background:var(--paper); z-index:250; border-left:1px solid var(--line);
+    transform:translateX(100%); transition:transform .25s ease; overflow-y:auto;
+    box-shadow:-10px 0 30px rgba(18,56,50,0.15);
+  }
+  .admin-panel.open{ transform:translateX(0); }
+  .admin-head{
+    position:sticky; top:0; background:var(--teal); color:var(--paper);
+    padding:18px 22px; display:flex; align-items:center; justify-content:space-between; z-index:2;
+  }
+  .admin-head h3{ font-size:1.05rem; color:var(--paper); }
+  .admin-close{ background:none; border:none; color:var(--paper); font-size:1.3rem; cursor:pointer; }
+  .admin-tabs{ display:flex; border-bottom:1px solid var(--line); }
+  .admin-tab{ flex:1; padding:12px; text-align:center; font-size:0.82rem; font-weight:700; cursor:pointer; background:none; border:none; opacity:0.55; border-bottom:2px solid transparent; }
+  .admin-tab.active{ opacity:1; color:var(--clay); border-bottom-color:var(--clay); }
+  .admin-body{ padding:22px; }
+  .admin-section{ display:none; }
+  .admin-section.active{ display:block; }
+  .thumb-preview{ width:100%; height:110px; object-fit:cover; border-radius:4px; margin-top:10px; border:1px solid var(--line); display:none; }
+  .news-item-admin{
+    border:1px solid var(--line); border-radius:4px; padding:14px; margin-bottom:12px; background:var(--card);
+  }
+  .news-item-admin .nia-title{ font-weight:700; font-size:0.92rem; }
+  .news-item-admin .nia-date{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--clay); }
+  .news-item-admin .nia-actions{ margin-top:8px; display:flex; gap:8px; }
+  .news-item-admin .nia-actions button{ font-size:0.76rem; padding:5px 10px; }
+  .stats-grid-input{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  /* ---- Rich text editor (Quill) ---- */
+  .rte-wrap{ border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#fff; }
+  .ql-toolbar.ql-snow{ background:var(--card); border:none; border-bottom:1px solid var(--line); font-family:'Plus Jakarta Sans'; }
+  .ql-container.ql-snow{ border:none; font-family:'Plus Jakarta Sans'; font-size:0.92rem; }
+  .ql-editor{ min-height:110px; }
+  .ql-editor.ql-blank::before{ font-style:normal; color:#9a9488; }
+  .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="jakarta"]::before,
+  .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="jakarta"]::before{ content:"Jakarta Sans"; font-family:'Plus Jakarta Sans', sans-serif; }
+  .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="fraunces"]::before,
+  .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="fraunces"]::before{ content:"Fraunces"; font-family:'Fraunces', serif; }
+  .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="mono"]::before,
+  .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="mono"]::before{ content:"Mono"; font-family:'JetBrains Mono', monospace; }
+  .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="georgia"]::before,
+  .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="georgia"]::before{ content:"Georgia"; font-family:Georgia, serif; }
+  .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before,
+  .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before{ content:"Arial"; font-family:Arial, sans-serif; }
+  .ql-font-jakarta{ font-family:'Plus Jakarta Sans', sans-serif; }
+  .ql-font-fraunces{ font-family:'Fraunces', serif; }
+  .ql-font-mono{ font-family:'JetBrains Mono', monospace; }
+  .ql-font-georgia{ font-family:Georgia, serif; }
+  .ql-font-arial{ font-family:Arial, sans-serif; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:0.76rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:18px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--gold); display:inline-block; }
+  .hero h1{ font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:1.02; max-width:820px; }
+  .hero h1 em{ font-style:italic; color:var(--gold); }
+  .hero p.lead{ margin-top:20px; max-width:560px; font-size:1.08rem; opacity:0.88; }
+  .hero-meta{ margin-top:14px; font-size:0.94rem; opacity:0.75; }
+
+  .stat-row{
+    margin-top:48px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid rgba(243,238,225,0.2);
+    border-bottom:1px solid rgba(243,238,225,0.2);
+  }
+  .stat{ padding:22px 20px; border-right:1px solid rgba(243,238,225,0.2); }
+  .stat:last-child{ border-right:none; }
+  .stat .num{ font-family:'Fraunces', serif; font-size:1.9rem; font-weight:700; color:var(--gold); }
+  .stat .label{ font-size:0.78rem; opacity:0.72; margin-top:4px; text-transform:uppercase; letter-spacing:0.04em; }
+
+  /* section shell */
+  section{ padding:76px 0; }
+  .section-head{ max-width:640px; margin-bottom:44px; }
+  .section-head .kicker{
+    font-family:'JetBrains Mono', monospace; font-size:0.76rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--clay); margin-bottom:10px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.9rem, 3.4vw, 2.6rem); }
+  .section-head p{ margin-top:14px; opacity:0.78; }
+
+  .alt-bg{ background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+
+  /* profil */
+  .profil-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start; }
+  .profil-grid p + p{ margin-top:14px; }
+  .visi-card{
+    background:var(--teal); color:var(--paper); border-radius:4px;
+    padding:28px; position:relative;
+  }
+  .visi-card h3{ font-size:1.1rem; color:var(--gold); margin-bottom:10px; }
+  .visi-card p{ opacity:0.9; font-size:0.96rem; }
+  .misi-list{ margin-top:22px; padding-top:22px; border-top:1px solid rgba(243,238,225,0.2); }
+  .misi-list li{ display:flex; gap:10px; font-size:0.9rem; opacity:0.9; margin-bottom:10px; }
+  .misi-list li::before{ content:"—"; color:var(--gold); flex:none; }
+
+  /* struktur organisasi */
+  .org-chart{ display:flex; flex-direction:column; align-items:center; gap:0; }
+  .org-node{
+    background:var(--card); border:1px solid var(--line); border-radius:4px;
+    padding:16px 22px; text-align:center; min-width:220px;
+    box-shadow:0 2px 0 var(--line);
+  }
+  .org-node .role{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--clay); font-weight:700; }
+  .org-node .person{ font-family:'Fraunces', serif; font-size:1.02rem; margin-top:4px; }
+  .org-connector{ width:2px; height:28px; background-image:linear-gradient(var(--clay) 60%, transparent 0%); background-size:2px 8px; }
+  .org-row{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+  .org-branch{ display:flex; flex-direction:column; align-items:center; }
+  .org-h-line{ height:2px; background:var(--clay); }
+
+  /* potensi */
+  .card-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .potensi-card{
+    background:var(--card); border:1px solid var(--line); border-radius:4px; padding:26px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .potensi-card:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(31,42,36,0.08); }
+  .potensi-card .icon{ width:40px; height:40px; margin-bottom:16px; }
+  .potensi-card h3{ font-size:1.08rem; margin-bottom:8px; }
+  .potensi-card p{ font-size:0.9rem; opacity:0.75; }
+
+  /* layanan */
+  .layanan-table{ width:100%; border-collapse:collapse; }
+  .layanan-table th{
+    text-align:left; font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+    text-transform:uppercase; letter-spacing:0.05em; padding:12px 16px; color:var(--clay);
+    border-bottom:2px solid var(--ink);
+  }
+  .layanan-table td{ padding:16px; border-bottom:1px solid var(--line); font-size:0.92rem; }
+  .layanan-table tr:last-child td{ border-bottom:none; }
+  .badge{
+    display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+    padding:3px 9px; border-radius:20px; background:rgba(201,154,62,0.18); color:#8a6a1f;
+  }
+
+  /* berita */
+  .news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .news-card{ border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--card); }
+  .news-thumb{
+    height:140px; background:linear-gradient(135deg, var(--teal), var(--teal-deep));
+    position:relative; overflow:hidden;
+  }
+  .news-thumb::after{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(135deg, rgba(201,154,62,0.35) 25%, transparent 25%) 0 0/20px 20px,
+      linear-gradient(315deg, rgba(201,154,62,0.35) 25%, transparent 25%) 0 0/20px 20px;
+  }
+  .news-body{ padding:18px; }
+  .news-date{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--clay); text-transform:uppercase; }
+  .news-body h3{ font-size:1.02rem; margin-top:8px; font-family:'Plus Jakarta Sans'; font-weight:700; }
+  .news-body p{ font-size:0.87rem; opacity:0.72; margin-top:8px; }
+
+  /* galeri */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .gallery-item{
+    aspect-ratio:1; border-radius:4px; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem; text-align:center; color:rgba(243,238,225,0.85);
+    padding:10px;
+  }
+  .gallery-item:nth-child(4n+1){ background:linear-gradient(160deg,var(--teal),var(--teal-deep)); }
+  .gallery-item:nth-child(4n+2){ background:linear-gradient(160deg,var(--clay),#8a3f1c); }
+  .gallery-item:nth-child(4n+3){ background:linear-gradient(160deg,var(--gold),#8a6a1f); }
+  .gallery-item:nth-child(4n+4){ background:linear-gradient(160deg,#3a4a42,var(--ink)); }
+
+  /* kontak */
+  .kontak-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:44px; }
+  .kontak-list{ list-style:none; }
+  .kontak-list li{ display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .kontak-list li:first-child{ padding-top:0; }
+  .kontak-list .k-label{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; color:var(--clay); width:110px; flex:none; padding-top:2px;}
+  .map-frame{ border:1px solid var(--line); border-radius:4px; overflow:hidden; height:340px; }
+  .map-frame iframe{ width:100%; height:100%; border:0; filter:saturate(0.9); }
+
+  footer{ background:var(--teal-deep); color:var(--paper); padding:48px 0 28px; }
+  .footer-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:28px; }
+  .footer-col h4{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--gold); margin-bottom:14px; }
+  .footer-col ul{ list-style:none; }
+  .footer-col li{ margin-bottom:8px; font-size:0.9rem; opacity:0.82; }
+  .footer-bottom{ margin-top:36px; padding-top:20px; border-top:1px solid rgba(243,238,225,0.15); font-size:0.8rem; opacity:0.6; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  .placeholder-note{ font-size:0.75rem; color:var(--clay); font-style:italic; }
+
+  @media (max-width: 860px){
+    nav ul{ position:fixed; top:74px; left:0; right:0; background:var(--paper); flex-direction:column; padding:20px 28px; border-bottom:1px solid var(--line); display:none; gap:14px;}
+    nav ul.open{ display:flex; }
+    .nav-toggle{ display:block; }
+    .stat-row{ grid-template-columns:repeat(2,1fr); }
+    .stat:nth-child(2){ border-right:none; }
+    .profil-grid, .kontak-grid{ grid-template-columns:1fr; }
+    .card-grid, .news-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .org-row{ flex-direction:column; align-items:center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark"></div>
+      <img src="" alt="Logo Desa Tarjun" id="logoImg" style="display:none; width:38px; height:38px; object-fit:cover; border-radius:8px; flex:none;">
+      <div class="brand-text">
+        <div class="name">Desa Tarjun</div>
+        <div class="sub">Kelumpang Hilir · Kotabaru</div>
+      </div>
+    </div>
+    <nav>
+      <ul id="navList">
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#struktur">Struktur</a></li>
+        <li><a href="#potensi">Potensi</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+<div class="motif-strip"></div>
+
+<section class="hero" id="heroSection">
+  <div class="hero-overlay" id="heroOverlay"></div>
+  <div class="wrap">
+    <span class="eyebrow">Situs Resmi Pemerintah Desa</span>
+    <h1>Desa <em>Tarjun</em></h1>
+    <p class="lead">Desa pesisir di jalur Kelumpang Hilir — bertumpu pada hasil laut, ladang, dan denyut industri, dirawat bersama oleh warganya.</p>
+    <p class="hero-meta">Kecamatan Kelumpang Hilir, Kabupaten Kotabaru, Provinsi Kalimantan Selatan</p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="num mono" id="statLuas">[ ] Km²</div>
+        <div class="label">Luas Wilayah</div>
+      </div>
+      <div class="stat">
+        <div class="num mono" id="statPenduduk">[ ]</div>
+        <div class="label">Jumlah Penduduk</div>
+      </div>
+      <div class="stat">
+        <div class="num mono" id="statRT">[ ] RT</div>
+        <div class="label">Rukun Tetangga</div>
+      </div>
+      <div class="stat">
+        <div class="num mono" id="statDusun">[ ]</div>
+        <div class="label">Dusun</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="motif-strip small"></div>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">01 — Tentang Desa</span>
+      <h2>Profil Desa</h2>
+    </div>
+    <div class="profil-grid">
+      <div id="profilText">
+        <p>Desa Tarjun terletak di pesisir Kelumpang Hilir, Kabupaten Kotabaru, Kalimantan Selatan. Wilayah ini dikenal sebagai kawasan yang memadukan aktivitas pertanian, perikanan, dan industri — termasuk keberadaan kawasan industri semen yang menjadi salah satu penggerak ekonomi masyarakat sekitar.</p>
+        <p>Sejak awal terbentuknya, Desa Tarjun tumbuh dari kehidupan warga yang bertumpu pada laut dan lahan, dengan gotong royong sebagai nilai yang terus dijaga hingga kini. Perkembangan desa turut diiringi oleh hadirnya sarana pendidikan, tempat ibadah, dan fasilitas umum yang melayani kebutuhan warga sehari-hari.</p>
+        <p class="placeholder-note">Catatan: paragraf sejarah di atas adalah kerangka umum — mohon lengkapi dengan sejarah, tahun berdiri, dan asal-usul nama desa yang sesuai catatan resmi pemerintah desa.</p>
+      </div>
+      <div class="visi-card">
+        <h3>Visi</h3>
+        <p id="visiText">[ Isi rumusan visi desa — arah pembangunan jangka panjang yang ingin dicapai bersama warga ]</p>
+        <ul class="misi-list">
+          <li>Menguatkan tata kelola pemerintahan desa yang transparan dan partisipatif</li>
+          <li>Mendorong perekonomian warga berbasis potensi lokal (pertanian, perikanan, industri)</li>
+          <li>Meningkatkan kualitas pendidikan dan pelayanan kesehatan dasar</li>
+          <li>Menjaga lingkungan dan kearifan budaya lokal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="alt-bg">
+<section id="struktur">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">02 — Pemerintahan</span>
+      <h2>Struktur Organisasi</h2>
+      <p>Susunan perangkat Desa Tarjun dalam menjalankan tugas pelayanan dan pembangunan.</p>
+    </div>
+
+    <div class="org-chart">
+      <div class="org-node"><div class="role">Kepala Desa</div><div class="person">[ Nama Kepala Desa ]</div></div>
+      <div class="org-connector"></div>
+      <div class="org-node"><div class="role">Sekretaris Desa</div><div class="person">[ Nama Sekretaris ]</div></div>
+      <div class="org-connector"></div>
+      <div class="org-row">
+        <div class="org-branch">
+          <div class="org-node"><div class="role">Kaur Keuangan</div><div class="person">[ Nama ]</div></div>
+        </div>
+        <div class="org-branch">
+          <div class="org-node"><div class="role">Kaur Umum & TU</div><div class="person">[ Nama ]</div></div>
+        </div>
+        <div class="org-branch">
+          <div class="org-node"><div class="role">Kasi Pemerintahan</div><div class="person">[ Nama ]</div></div>
+        </div>
+        <div class="org-branch">
+          <div class="org-node"><div class="role">Kasi Kesejahteraan</div><div class="person">[ Nama ]</div></div>
+        </div>
+        <div class="org-branch">
+          <div class="org-node"><div class="role">Kasi Pelayanan</div><div class="person">[ Nama ]</div></div>
+        </div>
+      </div>
+      <div class="org-connector"></div>
+      <div class="org-row">
+        <div class="org-node"><div class="role">Kepala Dusun I</div><div class="person">[ Nama ]</div></div>
+        <div class="org-node"><div class="role">Kepala Dusun II</div><div class="person">[ Nama ]</div></div>
+        <div class="org-node"><div class="role">Kepala Dusun III</div><div class="person">[ Nama ]</div></div>
+      </div>
+    </div>
+    <p class="placeholder-note" style="text-align:center; margin-top:28px;">Lengkapi nama dan jabatan sesuai SK perangkat desa terbaru. Tambahkan atau kurangi kotak sesuai jumlah kaur/kasi/dusun yang berlaku.</p>
+  </div>
+</section>
+</div>
+
+<section id="potensi">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">03 — Ekonomi Lokal</span>
+      <h2>Potensi Desa</h2>
+      <p>Sektor-sektor yang menopang kehidupan dan perekonomian warga Desa Tarjun.</p>
+    </div>
+    <div class="card-grid">
+      <div class="potensi-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><rect x="6" y="16" width="28" height="18" stroke="#1B4B43" stroke-width="2"/><path d="M6 16L20 6L34 16" stroke="#C1602E" stroke-width="2"/><rect x="16" y="24" width="8" height="10" stroke="#1B4B43" stroke-width="2"/></svg>
+        <h3>Industri & Manufaktur</h3>
+        <p>Kawasan industri semen menjadi salah satu sumber lapangan kerja dan pendorong aktivitas ekonomi pendukung di sekitar desa.</p>
+      </div>
+      <div class="potensi-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M4 30C10 22 14 34 20 26C26 18 30 30 36 24" stroke="#1B4B43" stroke-width="2"/><circle cx="20" cy="14" r="6" stroke="#C99A3E" stroke-width="2"/></svg>
+        <h3>Perikanan & Pesisir</h3>
+        <p>Letak desa yang berdekatan dengan garis pantai mendukung aktivitas nelayan dan hasil laut sebagai sumber penghidupan warga.</p>
+      </div>
+      <div class="potensi-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M20 6V34" stroke="#1B4B43" stroke-width="2"/><path d="M20 12C14 12 10 16 10 22" stroke="#C99A3E" stroke-width="2"/><path d="M20 18C26 18 30 22 30 28" stroke="#C99A3E" stroke-width="2"/></svg>
+        <h3>Pertanian & Perkebunan</h3>
+        <p>Lahan pertanian dan perkebunan warga menjadi penopang ketahanan pangan sekaligus sumber penghasilan tambahan.</p>
+      </div>
+      <div class="potensi-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><rect x="8" y="10" width="24" height="20" rx="1" stroke="#1B4B43" stroke-width="2"/><path d="M8 18H32" stroke="#C1602E" stroke-width="2"/><path d="M16 18V30" stroke="#C1602E" stroke-width="2"/></svg>
+        <h3>UMKM & Perdagangan</h3>
+        <p>Usaha mikro warga — dari kuliner rumahan hingga kerajinan — tumbuh melengkapi ekonomi desa sehari-hari.</p>
+      </div>
+      <div class="potensi-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#1B4B43" stroke-width="2"/><path d="M20 12V20L26 24" stroke="#C99A3E" stroke-width="2"/></svg>
+        <h3>Pendidikan & TPA</h3>
+        <p>Sekolah dan taman pendidikan Al-Qur'an menjadi ruang tumbuh generasi muda desa, dari akademik hingga keagamaan.</p>
+      </div>
+      <div class="potensi-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="#1B4B43" stroke-width="2"/><path d="M20 4V36" stroke="#C1602E" stroke-width="1.5"/></svg>
+        <h3>Budaya & Kearifan Lokal</h3>
+        <p>Tradisi gotong royong dan kegiatan sosial keagamaan tetap terjaga sebagai identitas kebersamaan warga.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="alt-bg">
+<section id="layanan">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">04 — Administrasi</span>
+      <h2>Layanan Publik</h2>
+      <p>Jenis layanan surat-menyurat dan administrasi yang dapat diurus di kantor Desa Tarjun.</p>
+    </div>
+    <table class="layanan-table">
+      <thead>
+        <tr><th>Jenis Layanan</th><th>Syarat Utama</th><th>Estimasi Waktu</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Surat Pengantar KTP / KK</td><td>KTP lama, KK, foto</td><td><span class="badge">± 1 hari</span></td></tr>
+        <tr><td>Surat Keterangan Domisili</td><td>KTP, KK</td><td><span class="badge">± 1 hari</span></td></tr>
+        <tr><td>Surat Keterangan Usaha (SKU)</td><td>KTP, foto lokasi usaha</td><td><span class="badge">± 1–2 hari</span></td></tr>
+        <tr><td>Surat Keterangan Tidak Mampu</td><td>KTP, KK, pengantar RT</td><td><span class="badge">± 1 hari</span></td></tr>
+        <tr><td>Surat Pengantar Nikah</td><td>KTP, KK, N1–N4</td><td><span class="badge">± 1–3 hari</span></td></tr>
+        <tr><td>Legalisasi Dokumen</td><td>Dokumen asli & fotokopi</td><td><span class="badge">Selesai di tempat</span></td></tr>
+      </tbody>
+    </table>
+    <p class="placeholder-note" style="margin-top:16px;">Sesuaikan daftar layanan, syarat, dan estimasi waktu dengan SOP pelayanan Desa Tarjun yang berlaku.</p>
+  </div>
+</section>
+</div>
+
+<section id="berita">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">05 — Publikasi</span>
+      <h2>Berita & Kegiatan</h2>
+      <p>Kabar terbaru seputar pembangunan, kegiatan warga, dan agenda desa.</p>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <!-- diisi otomatis dari data admin; jika kosong, contoh placeholder akan tampil -->
+    </div>
+  </div>
+</section>
+
+<div class="alt-bg">
+<section id="galeri">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">06 — Dokumentasi</span>
+      <h2>Galeri Desa</h2>
+      <p>Ruang untuk menampilkan foto kegiatan dan suasana Desa Tarjun. Ganti kotak di bawah dengan foto asli.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">Foto Kantor Desa</div>
+      <div class="gallery-item">Foto Kegiatan Warga</div>
+      <div class="gallery-item">Foto Pesisir / Pertanian</div>
+      <div class="gallery-item">Foto Fasilitas Umum</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">07 — Hubungi Kami</span>
+      <h2>Alamat & Kontak</h2>
+    </div>
+    <div class="kontak-grid">
+      <ul class="kontak-list">
+        <li><span class="k-label">Alamat</span><span id="cAlamat">Kantor Desa Tarjun, Kecamatan Kelumpang Hilir, Kabupaten Kotabaru, Kalimantan Selatan [ + kode pos ]</span></li>
+        <li><span class="k-label">Telepon</span><span id="cTelepon">[ Nomor telepon kantor desa ]</span></li>
+        <li><span class="k-label">WhatsApp</span><span id="cWhatsapp">[ Nomor WhatsApp layanan warga ]</span></li>
+        <li><span class="k-label">Email</span><span id="cEmail">[ email@desatarjun.go.id ]</span></li>
+        <li><span class="k-label">Jam Layanan</span><span>Senin – Jumat, 08.00 – 15.00 WITA</span></li>
+        <li><span class="k-label">Media Sosial</span><span>Instagram / Facebook Desa Tarjun [ tautan ]</span></li>
+      </ul>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps?q=Tarjun,+Kelumpang+Hilir,+Kotabaru,+Kalimantan+Selatan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Desa Tarjun"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="motif-strip"></div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Desa Tarjun</h4>
+        <ul>
+          <li>Kecamatan Kelumpang Hilir</li>
+          <li>Kabupaten Kotabaru</li>
+          <li>Kalimantan Selatan</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tautan</h4>
+        <ul>
+          <li><a href="#profil">Profil Desa</a></li>
+          <li><a href="#struktur">Struktur Organisasi</a></li>
+          <li><a href="#layanan">Layanan Publik</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Publikasi</h4>
+        <ul>
+          <li><a href="#berita">Berita & Kegiatan</a></li>
+          <li><a href="#galeri">Galeri Desa</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Pemerintah Desa Tarjun. Seluruh hak dilindungi.</span>
+      <span>Dibangun untuk pelayanan dan transparansi publik.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Tombol Admin -->
+<button class="admin-fab" id="adminFab" title="Masuk sebagai admin">🔒</button>
+
+<!-- Modal Login -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box">
+    <h3>Masuk Admin</h3>
+    <p>Masukkan PIN admin untuk mengelola konten situs Desa Tarjun.</p>
+    <div class="field">
+      <label>PIN Admin</label>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="••••••" maxlength="12">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="pinSubmit">Masuk</button>
+      <button class="btn btn-ghost" id="pinCancel">Batal</button>
+    </div>
+    <div class="msg err" id="pinMsg"></div>
+  </div>
+</div>
+
+<!-- Panel Admin -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-head">
+    <h3>Panel Admin — Desa Tarjun</h3>
+    <button class="admin-close" id="adminClose">✕</button>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="tampilan">Logo & Latar</button>
+    <button class="admin-tab" data-tab="info">Info Desa</button>
+    <button class="admin-tab" data-tab="berita">Berita</button>
+  </div>
+  <div class="admin-body">
+
+    <!-- Tab: Logo & Background -->
+    <div class="admin-section active" id="tab-tampilan">
+      <div class="field">
+        <label>Logo Desa</label>
+        <input type="file" id="logoUpload" accept="image/*">
+        <img id="logoPreview" class="thumb-preview">
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="saveLogoBtn">Simpan Logo</button></div>
+      <div class="msg" id="logoMsg"></div>
+
+      <div class="field" style="margin-top:26px;">
+        <label>Foto Latar Header (Hero)</label>
+        <input type="file" id="bgUpload" accept="image/*">
+        <img id="bgPreview" class="thumb-preview">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="saveBgBtn">Simpan Latar</button>
+        <button class="btn btn-ghost" id="resetBgBtn">Pakai Warna Default</button>
+      </div>
+      <div class="msg" id="bgMsg"></div>
+    </div>
+
+    <!-- Tab: Info Desa -->
+    <div class="admin-section" id="tab-info">
+      <div class="stats-grid-input">
+        <div class="field"><label>Luas Wilayah (Km²)</label><input type="text" id="inLuas" placeholder="cth. 12,5"></div>
+        <div class="field"><label>Jumlah Penduduk</label><input type="text" id="inPenduduk" placeholder="cth. 3.240"></div>
+        <div class="field"><label>Jumlah RT</label><input type="text" id="inRT" placeholder="cth. 18"></div>
+        <div class="field"><label>Jumlah Dusun</label><input type="text" id="inDusun" placeholder="cth. 3"></div>
+      </div>
+      <div class="field"><label>Visi Desa</label><div class="rte-wrap"><div id="inVisiEditor"></div></div></div>
+      <div class="field"><label>Profil / Sejarah Desa (bisa diformat)</label><div class="rte-wrap"><div id="inProfilEditor"></div></div></div>
+      <div class="field"><label>Alamat Kantor Desa (bisa diformat)</label><div class="rte-wrap"><div id="inAlamatEditor"></div></div></div>
+      <div class="field"><label>Telepon</label><input type="tel" id="inTelepon"></div>
+      <div class="field"><label>WhatsApp</label><input type="tel" id="inWhatsapp"></div>
+      <div class="field"><label>Email</label><input type="email" id="inEmail"></div>
+      <div class="btn-row"><button class="btn btn-primary" id="saveInfoBtn">Simpan Info Desa</button></div>
+      <div class="msg" id="infoMsg"></div>
+    </div>
+
+    <!-- Tab: Berita -->
+    <div class="admin-section" id="tab-berita">
+      <div class="field"><label>Judul Berita</label><input type="text" id="inBeritaJudul"></div>
+      <div class="field"><label>Tanggal</label><input type="text" id="inBeritaTanggal" placeholder="cth. 12 Agustus 2026"></div>
+      <div class="field">
+        <label>Ringkasan (bisa diformat — bold, huruf, rata teks, dsb.)</label>
+        <div class="rte-wrap"><div id="inBeritaRingkasanEditor"></div></div>
+      </div>
+      <div class="field">
+        <label>Foto (opsional)</label>
+        <input type="file" id="inBeritaFoto" accept="image/*">
+        <img id="beritaFotoPreview" class="thumb-preview">
+      </div>
+      <input type="hidden" id="editBeritaKey" value="">
+      <div class="btn-row">
+        <button class="btn btn-primary" id="saveBeritaBtn">Tambah Berita</button>
+        <button class="btn btn-ghost" id="cancelEditBeritaBtn" style="display:none;">Batal Edit</button>
+      </div>
+      <div class="msg" id="beritaMsg"></div>
+
+      <hr style="margin:22px 0; border:none; border-top:1px solid var(--line);">
+      <div id="beritaAdminList"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<script>
+/* ====================================================================
+   KONFIGURASI FIREBASE
+   Ganti dengan URL Firebase Realtime Database milik Anda.
+   Contoh: "https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+   ==================================================================== */
+const FIREBASE_URL = "https://employees-insight-default-rtdb.asia-southeast1.firebasedatabase.app";
+const DB_PATH = "desaTarjun"; // semua data Desa Tarjun disimpan terpisah di folder ini agar tidak bentrok dengan data aplikasi lain di project yang sama
+const ADMIN_PIN = "159753"; // ganti PIN default ini sebelum situs dipakai publik
+
+document.getElementById('year').textContent = new Date().getFullYear();
+const toggle = document.getElementById('navToggle');
+const navList = document.getElementById('navList');
+toggle.addEventListener('click', () => navList.classList.toggle('open'));
+navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+/* ---------- Util: kompres gambar jadi base64 sebelum disimpan ---------- */
+function compressImage(file, maxWidth = 900, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- Util: panggilan Firebase REST ---------- */
+async function fbGet(path) {
+  const res = await fetch(`${FIREBASE_URL}/${DB_PATH}/${path}.json`);
+  if (!res.ok) throw new Error('Gagal memuat data');
+  return res.json();
+}
+async function fbSet(path, data) {
+  const res = await fetch(`${FIREBASE_URL}/${DB_PATH}/${path}.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Gagal menyimpan data');
+  return res.json();
+}
+async function fbPatch(path, data) {
+  const res = await fetch(`${FIREBASE_URL}/${DB_PATH}/${path}.json`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Gagal menyimpan data');
+  return res.json();
+}
+async function fbDelete(path) {
+  const res = await fetch(`${FIREBASE_URL}/${DB_PATH}/${path}.json`, { method: 'DELETE' });
+  if (!res.ok) throw new Error('Gagal menghapus data');
+  return res.json();
+}
+
+/* ---------- Muat data publik saat halaman dibuka ---------- */
+async function loadSiteData() {
+  try {
+    const site = await fbGet('site');
+    if (!site) return;
+    if (site.logo) {
+      document.getElementById('logoImg').src = site.logo;
+      document.getElementById('logoImg').style.display = 'block';
+      document.getElementById('brandMark').style.display = 'none';
+    }
+    if (site.heroBg) {
+      document.getElementById('heroSection').style.backgroundImage = `url(${site.heroBg})`;
+      document.getElementById('heroSection').classList.add('has-bg');
+    }
+    if (site.stats) {
+      if (site.stats.luas) document.getElementById('statLuas').textContent = site.stats.luas + ' Km²';
+      if (site.stats.penduduk) document.getElementById('statPenduduk').textContent = site.stats.penduduk;
+      if (site.stats.rt) document.getElementById('statRT').textContent = site.stats.rt + ' RT';
+      if (site.stats.dusun) document.getElementById('statDusun').textContent = site.stats.dusun;
+    }
+    if (site.profil) document.getElementById('profilText').innerHTML = site.profil;
+    if (site.visi) document.getElementById('visiText').innerHTML = site.visi;
+    if (site.contact) {
+      if (site.contact.alamat) document.getElementById('cAlamat').innerHTML = site.contact.alamat;
+      if (site.contact.telepon) document.getElementById('cTelepon').textContent = site.contact.telepon;
+      if (site.contact.whatsapp) document.getElementById('cWhatsapp').textContent = site.contact.whatsapp;
+      if (site.contact.email) document.getElementById('cEmail').textContent = site.contact.email;
+    }
+  } catch (err) {
+    console.warn('Data situs belum tersedia / Firebase belum dikonfigurasi:', err.message);
+  }
+}
+
+async function loadBerita() {
+  const grid = document.getElementById('newsGrid');
+  const adminList = document.getElementById('beritaAdminList');
+  try {
+    const data = await fbGet('berita');
+    if (!data) {
+      grid.innerHTML = placeholderNewsHTML();
+      adminList.innerHTML = '<p style="font-size:0.85rem; opacity:0.6;">Belum ada berita tersimpan.</p>';
+      return;
+    }
+    const entries = Object.entries(data).sort((a,b) => b[0].localeCompare(a[0]));
+    grid.innerHTML = entries.map(([key, item]) => `
+      <div class="news-card">
+        <div class="news-thumb" ${item.thumb ? `style="background-image:url(${item.thumb}); background-size:cover; background-position:center;"` : ''}></div>
+        <div class="news-body">
+          <span class="news-date mono">${item.tanggal || ''}</span>
+          <h3>${item.judul || ''}</h3>
+          <p>${item.ringkasan || ''}</p>
+        </div>
+      </div>
+    `).join('');
+    adminList.innerHTML = entries.map(([key, item]) => `
+      <div class="news-item-admin">
+        <div class="nia-date">${item.tanggal || ''}</div>
+        <div class="nia-title">${item.judul || ''}</div>
+        <div class="nia-actions">
+          <button class="btn btn-ghost" onclick="editBerita('${key}')">Edit</button>
+          <button class="btn btn-danger" onclick="deleteBerita('${key}')">Hapus</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    grid.innerHTML = placeholderNewsHTML();
+  }
+}
+
+function placeholderNewsHTML() {
+  return `
+    <div class="news-card"><div class="news-thumb"></div><div class="news-body">
+      <span class="news-date mono">[ Tanggal ]</span><h3>Judul berita atau kegiatan desa</h3>
+      <p>Belum ada berita — masuk sebagai admin untuk menambahkan berita pertama.</p>
+    </div></div>`;
+}
+
+loadSiteData();
+loadBerita();
+window._beritaCache = null;
+
+/* ---------- Editor teks kaya (mirip Ms. Word): Bold, jenis huruf, perataan, list ---------- */
+const Font = Quill.import('formats/font');
+Font.whitelist = ['jakarta', 'fraunces', 'mono', 'georgia', 'arial'];
+Quill.register(Font, true);
+
+const rteToolbar = [
+  ['bold', 'italic', 'underline', 'strike'],
+  [{ font: ['jakarta', 'fraunces', 'mono', 'georgia', 'arial'] }],
+  [{ size: ['small', false, 'large', 'huge'] }],
+  [{ align: '' }, { align: 'center' }, { align: 'right' }, { align: 'justify' }],
+  [{ list: 'ordered' }, { list: 'bullet' }],
+  ['clean']
+];
+
+const quillVisi = new Quill('#inVisiEditor', {
+  theme: 'snow',
+  placeholder: 'Tulis visi desa di sini...',
+  modules: { toolbar: rteToolbar }
+});
+const quillProfil = new Quill('#inProfilEditor', {
+  theme: 'snow',
+  placeholder: 'Tulis profil / sejarah desa di sini...',
+  modules: { toolbar: rteToolbar }
+});
+const quillAlamat = new Quill('#inAlamatEditor', {
+  theme: 'snow',
+  placeholder: 'Tulis alamat kantor desa di sini...',
+  modules: { toolbar: rteToolbar }
+});
+const quillBerita = new Quill('#inBeritaRingkasanEditor', {
+  theme: 'snow',
+  placeholder: 'Tulis ringkasan berita di sini...',
+  modules: { toolbar: rteToolbar }
+});
+
+/* ---------- Login Admin ---------- */
+const adminFab = document.getElementById('adminFab');
+const loginModal = document.getElementById('loginModal');
+const adminPanel = document.getElementById('adminPanel');
+const pinInput = document.getElementById('pinInput');
+const pinMsg = document.getElementById('pinMsg');
+
+function isAdmin() { return sessionStorage.getItem('desaTarjunAdmin') === '1'; }
+
+adminFab.addEventListener('click', () => {
+  if (isAdmin()) { openAdminPanel(); }
+  else { loginModal.classList.add('open'); pinInput.value=''; pinMsg.textContent=''; pinInput.focus(); }
+});
+document.getElementById('pinCancel').addEventListener('click', () => loginModal.classList.remove('open'));
+document.getElementById('pinSubmit').addEventListener('click', doLogin);
+pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+function doLogin() {
+  if (pinInput.value === ADMIN_PIN) {
+    sessionStorage.setItem('desaTarjunAdmin', '1');
+    loginModal.classList.remove('open');
+    openAdminPanel();
+  } else {
+    pinMsg.textContent = 'PIN salah, silakan coba lagi.';
+  }
+}
+
+function openAdminPanel() {
+  adminPanel.classList.add('open');
+  prefillAdminForm();
+}
+document.getElementById('adminClose').addEventListener('click', () => adminPanel.classList.remove('open'));
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- Prefill form dengan data saat ini ---------- */
+async function prefillAdminForm() {
+  try {
+    const site = await fbGet('site');
+    if (!site) return;
+    if (site.stats) {
+      document.getElementById('inLuas').value = site.stats.luas || '';
+      document.getElementById('inPenduduk').value = site.stats.penduduk || '';
+      document.getElementById('inRT').value = site.stats.rt || '';
+      document.getElementById('inDusun').value = site.stats.dusun || '';
+    }
+    if (quillVisi) quillVisi.root.innerHTML = site.visi || '';
+    if (quillProfil) quillProfil.root.innerHTML = site.profil || '';
+    if (site.contact) {
+      if (quillAlamat) quillAlamat.root.innerHTML = site.contact.alamat || '';
+      document.getElementById('inTelepon').value = site.contact.telepon || '';
+      document.getElementById('inWhatsapp').value = site.contact.whatsapp || '';
+      document.getElementById('inEmail').value = site.contact.email || '';
+    }
+  } catch (err) { /* Firebase belum dikonfigurasi */ }
+}
+
+/* ---------- Logo ---------- */
+let logoDataUrl = null;
+document.getElementById('logoUpload').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  logoDataUrl = await compressImage(file, 300, 0.85);
+  const prev = document.getElementById('logoPreview');
+  prev.src = logoDataUrl; prev.style.display = 'block';
+});
+document.getElementById('saveLogoBtn').addEventListener('click', async () => {
+  const msg = document.getElementById('logoMsg');
+  if (!logoDataUrl) { msg.textContent = 'Pilih file logo terlebih dahulu.'; msg.className='msg err'; return; }
+  try {
+    await fbSet('site/logo', logoDataUrl);
+    document.getElementById('logoImg').src = logoDataUrl;
+    document.getElementById('logoImg').style.display = 'block';
+    document.getElementById('brandMark').style.display = 'none';
+    msg.textContent = 'Logo tersimpan.'; msg.className='msg ok';
+  } catch (err) { msg.textContent = 'Gagal menyimpan — periksa konfigurasi Firebase.'; msg.className='msg err'; }
+});
+
+/* ---------- Background Hero ---------- */
+let bgDataUrl = null;
+document.getElementById('bgUpload').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  bgDataUrl = await compressImage(file, 1400, 0.72);
+  const prev = document.getElementById('bgPreview');
+  prev.src = bgDataUrl; prev.style.display = 'block';
+});
+document.getElementById('saveBgBtn').addEventListener('click', async () => {
+  const msg = document.getElementById('bgMsg');
+  if (!bgDataUrl) { msg.textContent = 'Pilih foto latar terlebih dahulu.'; msg.className='msg err'; return; }
+  try {
+    await fbSet('site/heroBg', bgDataUrl);
+    document.getElementById('heroSection').style.backgroundImage = `url(${bgDataUrl})`;
+    document.getElementById('heroSection').classList.add('has-bg');
+    msg.textContent = 'Latar header tersimpan.'; msg.className='msg ok';
+  } catch (err) { msg.textContent = 'Gagal menyimpan — periksa konfigurasi Firebase.'; msg.className='msg err'; }
+});
+document.getElementById('resetBgBtn').addEventListener('click', async () => {
+  const msg = document.getElementById('bgMsg');
+  try {
+    await fbDelete('site/heroBg');
+    document.getElementById('heroSection').style.backgroundImage = '';
+    document.getElementById('heroSection').classList.remove('has-bg');
+    msg.textContent = 'Kembali ke warna default.'; msg.className='msg ok';
+  } catch (err) { msg.textContent = 'Gagal — periksa konfigurasi Firebase.'; msg.className='msg err'; }
+});
+
+/* ---------- Info Desa ---------- */
+document.getElementById('saveInfoBtn').addEventListener('click', async () => {
+  const msg = document.getElementById('infoMsg');
+  const payload = {
+    stats: {
+      luas: document.getElementById('inLuas').value,
+      penduduk: document.getElementById('inPenduduk').value,
+      rt: document.getElementById('inRT').value,
+      dusun: document.getElementById('inDusun').value
+    },
+    visi: quillVisi.root.innerHTML,
+    profil: quillProfil.root.innerHTML,
+    contact: {
+      alamat: quillAlamat.root.innerHTML,
+      telepon: document.getElementById('inTelepon').value,
+      whatsapp: document.getElementById('inWhatsapp').value,
+      email: document.getElementById('inEmail').value
+    }
+  };
+  try {
+    await fbPatch('site', payload);
+    msg.textContent = 'Info desa tersimpan.'; msg.className='msg ok';
+    loadSiteData();
+  } catch (err) { msg.textContent = 'Gagal menyimpan — periksa konfigurasi Firebase.'; msg.className='msg err'; }
+});
+
+/* ---------- Berita (CRUD) ---------- */
+let beritaFotoDataUrl = null;
+document.getElementById('inBeritaFoto').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  beritaFotoDataUrl = await compressImage(file, 800, 0.7);
+  const prev = document.getElementById('beritaFotoPreview');
+  prev.src = beritaFotoDataUrl; prev.style.display = 'block';
+});
+
+document.getElementById('saveBeritaBtn').addEventListener('click', async () => {
+  const msg = document.getElementById('beritaMsg');
+  const judul = document.getElementById('inBeritaJudul').value.trim();
+  const tanggal = document.getElementById('inBeritaTanggal').value.trim();
+  const ringkasan = quillBerita.root.innerHTML.trim();
+  const editKey = document.getElementById('editBeritaKey').value;
+  if (!judul) { msg.textContent = 'Judul berita wajib diisi.'; msg.className='msg err'; return; }
+
+  const payload = { judul, tanggal, ringkasan };
+  if (beritaFotoDataUrl) payload.thumb = beritaFotoDataUrl;
+
+  try {
+    const key = editKey || String(Date.now());
+    if (editKey && !beritaFotoDataUrl) {
+      await fbPatch('berita/' + key, payload);
+    } else {
+      await fbSet('berita/' + key, payload);
+    }
+    msg.textContent = editKey ? 'Berita diperbarui.' : 'Berita ditambahkan.';
+    msg.className='msg ok';
+    resetBeritaForm();
+    loadBerita();
+  } catch (err) { msg.textContent = 'Gagal menyimpan — periksa konfigurasi Firebase.'; msg.className='msg err'; }
+});
+
+function resetBeritaForm() {
+  document.getElementById('inBeritaJudul').value = '';
+  document.getElementById('inBeritaTanggal').value = '';
+  quillBerita.root.innerHTML = '';
+  document.getElementById('inBeritaFoto').value = '';
+  document.getElementById('beritaFotoPreview').style.display = 'none';
+  document.getElementById('editBeritaKey').value = '';
+  document.getElementById('saveBeritaBtn').textContent = 'Tambah Berita';
+  document.getElementById('cancelEditBeritaBtn').style.display = 'none';
+  beritaFotoDataUrl = null;
+}
+document.getElementById('cancelEditBeritaBtn').addEventListener('click', resetBeritaForm);
+
+async function editBerita(key) {
+  const data = await fbGet('berita/' + key);
+  if (!data) return;
+  document.getElementById('inBeritaJudul').value = data.judul || '';
+  document.getElementById('inBeritaTanggal').value = data.tanggal || '';
+  quillBerita.root.innerHTML = data.ringkasan || '';
+  document.getElementById('editBeritaKey').value = key;
+  document.getElementById('saveBeritaBtn').textContent = 'Simpan Perubahan';
+  document.getElementById('cancelEditBeritaBtn').style.display = 'inline-flex';
+  document.querySelector('.admin-tab[data-tab="berita"]').click();
+  window.scrollTo(0,0);
+}
+
+async function deleteBerita(key) {
+  if (!confirm('Hapus berita ini?')) return;
+  try {
+    await fbDelete('berita/' + key);
+    loadBerita();
+  } catch (err) { alert('Gagal menghapus — periksa konfigurasi Firebase.'); }
+}
+</script>
+
+</body>
+</html>
